@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Физика 7-9 — Полная теория и примеры</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --bg-dark: #0a0f1a;
+            --bg-card: #141d2b;
+            --bg-light: #1e2a3f;
+            --border: #2a3440;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-orange: #f97316;
+            --accent-red: #ef4444;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--bg-dark), #111827);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(20, 30, 45, 0.98);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-link {
+            padding: 0.8rem 2rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-light);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            border: none;
+        }
+
+        .page {
+            max-width: 1600px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--bg-card);
+            border-radius: 60px;
+            border: 2px solid var(--border);
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .class-card {
+            background: var(--bg-card);
+            border-radius: 50px;
+            padding: 2.5rem;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .class-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px -10px var(--accent-blue);
+        }
+
+        .class-number {
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .class-card h2 { font-size: 2rem; margin: 1rem 0; }
+        .class-card p { color: var(--text-secondary); }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .topic-card {
+            background: var(--bg-card);
+            border-radius: 40px;
+            padding: 2rem;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .topic-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -10px var(--accent-cyan);
+        }
+
+        .topic-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .topic-card h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .topic-card p { color: var(--text-secondary); }
+
+        .topic-page {
+            background: var(--bg-card);
+            border-radius: 60px;
+            padding: 2.5rem;
+            border: 2px solid var(--border);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            background: var(--bg-dark);
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--bg-light);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .topic-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .topic-header h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .topic-header p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+        }
+
+        .theory-toggle {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .toggle-btn {
+            padding: 1rem 3rem;
+            background: var(--bg-dark);
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            border: none;
+        }
+
+        .theory-section {
+            display: none;
+            animation: slideIn 0.3s;
+        }
+
+        .theory-section.active { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .theory-content {
+            background: var(--bg-dark);
+            border-radius: 50px;
+            padding: 3rem;
+            border-left: 8px solid var(--accent-blue);
+            line-height: 1.8;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        .theory-content h3 {
+            font-size: 2.2rem;
+            color: white;
+            margin: 2.5rem 0 1.2rem;
+        }
+
+        .theory-content h4 {
+            font-size: 1.8rem;
+            color: var(--accent-cyan);
+            margin: 2rem 0 1rem;
+        }
+
+        .theory-content h5 {
+            font-size: 1.4rem;
+            color: var(--accent-purple);
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .theory-content p {
+            margin-bottom: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .theory-content ul, .theory-content ol {
+            margin: 1rem 0 1.5rem 2.5rem;
+        }
+
+        .theory-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .formula {
+            background: linear-gradient(145deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1));
+            padding: 2rem;
+            border-radius: 40px;
+            text-align: center;
+            margin: 2rem 0;
+            border: 2px dashed var(--accent-blue);
+        }
+
+        .formula-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .formula-desc {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .fact-box {
+            background: linear-gradient(145deg, var(--bg-light), var(--bg-dark));
+            border-radius: 40px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 8px solid var(--accent-purple);
+        }
+
+        .fact-box strong {
+            color: var(--accent-purple);
+            font-size: 1.3rem;
+        }
+
+        .interactive-lab {
+            background: var(--bg-dark);
+            border-radius: 60px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 2px solid var(--border);
+        }
+
+        .interactive-lab h3 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent-cyan);
+        }
+
+        .simulation-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 50px;
+            padding: 2rem;
+            min-height: 700px;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .control-group {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 40px;
+            border: 2px solid var(--border);
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 20px;
+            -webkit-appearance: none;
+        }
+
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+            border: 4px solid var(--accent-blue);
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--accent-blue);
+        }
+
+        .control-group select {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-light);
+            color: white;
+            border: 2px solid var(--accent-blue);
+            border-radius: 30px;
+            font-size: 1.1rem;
+        }
+
+        .value-display {
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: 30px;
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            border: 2px solid var(--border);
+            font-size: 1.2rem;
+        }
+
+        .visualization {
+            background: #0a0f1a;
+            border-radius: 50px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 650px;
+            border: 2px solid var(--border);
+            touch-action: none;
+        }
+
+        .visualization canvas {
+            width: 100%;
+            height: auto;
+            border-radius: 40px;
+            background: #0a0f1a;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .visualization canvas:active { cursor: grabbing; }
+
+        .examples-section {
+            margin-top: 3rem;
+            background: var(--bg-dark);
+            border-radius: 60px;
+            padding: 3rem;
+            border: 2px solid var(--border);
+        }
+
+        .examples-title {
+            font-size: 2.5rem;
+            color: var(--accent-purple);
+            margin-bottom: 2rem;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .example-card {
+            background: var(--bg-card);
+            border-radius: 40px;
+            padding: 2rem;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .example-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-5px);
+        }
+
+        .example-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .example-name {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .example-value {
+            font-size: 2.2rem;
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .example-desc {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .example-compare {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-dark);
+            border-radius: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .example-compare-icon {
+            font-size: 2rem;
+        }
+
+        .example-compare-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        @media (max-width: 1000px) {
+            .simulation-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+            .topic-header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="showPage('main')">⚛️ Физика 7-9</div>
+        <div class="nav-links">
+            <button class="nav-link active" onclick="showPage('main')">Главная</button>
+        </div>
+    </nav>
+
+    <div id="main" class="page active">
+        <div class="hero">
+            <h1>Физика с подробной теорией</h1>
+            <p>Каждая тема раскрыта полностью: формулы, объяснения, примеры из жизни и интерактивные эксперименты</p>
+        </div>
+
+        <div class="class-grid">
+            <div class="class-card" onclick="showClass(7)">
+                <div class="class-number">7</div>
+                <h2>класс</h2>
+                <p>Строение вещества, движение, силы, давление</p>
+            </div>
+            <div class="class-card" onclick="showClass(8)">
+                <div class="class-number">8</div>
+                <h2>класс</h2>
+                <p>Тепловые явления, электричество, магнетизм</p>
+            </div>
+            <div class="class-card" onclick="showClass(9)">
+                <div class="class-number">9</div>
+                <h2>класс</h2>
+                <p>Законы сохранения, колебания, атомная физика</p>
+            </div>
+        </div>
+
+        <div id="topicsContainer" class="topics-grid"></div>
+    </div>
+
+    <div id="topic-0" class="page"></div>
+    <div id="topic-1" class="page"></div>
+    <div id="topic-2" class="page"></div>
+    <div id="topic-3" class="page"></div>
+    <div id="topic-4" class="page"></div>
+    <div id="topic-5" class="page"></div>
+    <div id="topic-6" class="page"></div>
+    <div id="topic-7" class="page"></div>
+    <div id="topic-8" class="page"></div>
+
+    <script>
+        // ==================== РАСШИРЕННЫЕ ДАННЫЕ ТЕМ ====================
+        const topics = [
+            // ===== 7 КЛАСС =====
+            {
+                class: 7,
+                title: '🔬 Строение вещества',
+                shortTitle: 'Строение вещества',
+                description: 'Из чего состоят тела, молекулы, атомы, тепловое движение',
+                icon: '🔬',
+                fullTheory: `
+                    <h3>Атомно-молекулярное учение</h3>
+                    <p><strong>Основное положение:</strong> Все вещества состоят из мельчайших частиц — молекул и атомов. Молекула — это наименьшая частица вещества, сохраняющая его химические свойства. Например, молекула воды H₂O состоит из двух атомов водорода и одного атома кислорода. Она остаётся водой и в жидком состоянии, и во льду, и в паре.</p>
+                    
+                    <p>Атомы — это ещё более мелкие частицы, из которых состоят молекулы. В природе существует около 100 видов атомов (химических элементов), но их комбинации дают миллионы различных веществ.</p>
+                    
+                    <div class="fact-box">
+                        <strong>🧐 НЕВЕРОЯТНЫЙ ФАКТ:</strong> Если увеличить атом до размера вишни, то сама вишня станет размером с Землю! В одной песчинке больше атомов, чем звёзд во Вселенной (звёзд около 10²², а атомов в песчинке ≈ 10¹⁹).
+                    </div>
+                    
+                    <h4>Размеры и масштабы</h4>
+                    <p>Диаметр атома ≈ 10⁻¹⁰ м (0,1 нанометра). Это в миллион раз меньше толщины человеческого волоса (толщина волоса ≈ 10⁻⁴ м). Чтобы представить этот масштаб: если выстроить 10 миллионов атомов в ряд, получится цепочка длиной всего 1 миллиметр!</p>
+                    
+                    <p>В 1 см³ воздуха содержится 2,7·10¹⁹ молекул — это 27 миллиардов миллиардов. Если бы эти молекулы были песчинками, они покрыли бы всю территорию России слоем толщиной в несколько метров.</p>
+                    
+                    <h4>Доказательства существования молекул</h4>
+                    <ul>
+                        <li><strong>Диффузия</strong> — самопроизвольное смешивание веществ. Когда вы открываете духи, запах через некоторое время чувствуется по всей комнате. Это молекулы духов разлетаются между молекулами воздуха.</li>
+                        <li><strong>Броуновское движение</strong> — под микроскопом видно, как мелкие частицы (например, пыльца растений) хаотически движутся. Это их толкают невидимые молекулы воды.</li>
+                        <li><strong>Смачивание и растворение</strong> — сахар растворяется в чае, потому что молекулы воды проникают между молекулами сахара и растаскивают их.</li>
+                    </ul>
+                    
+                    <h4>Движение молекул и температура</h4>
+                    <p>Молекулы находятся в непрерывном хаотическом движении. Это движение никогда не прекращается (даже в твёрдых телах). Характер движения зависит от агрегатного состояния:</p>
+                    <ul>
+                        <li><strong>В твёрдых телах</strong> молекулы колеблются около положений равновесия (как студень на тарелке)</li>
+                        <li><strong>В жидкостях</strong> молекулы могут перескакивать с места на место (как люди в толпе)</li>
+                        <li><strong>В газах</strong> молекулы носятся по всему объёму с огромными скоростями (как мухи в комнате)</li>
+                    </ul>
+                    
+                    <p>Средняя скорость молекул кислорода при 0°C — около 400 м/с (быстрее звука!). Скорость молекул водорода при той же температуре — около 1700 м/с. Из-за постоянных столкновений траектория движения зигзагообразна.</p>
+                    
+                    <div class="formula">
+                        <div class="formula-text">E ∼ T</div>
+                        <div class="formula-desc">Средняя кинетическая энергия молекул пропорциональна абсолютной температуре (в Кельвинах)</div>
+                    </div>
+                    
+                    <p><strong>Температура</strong> — это мера средней кинетической энергии молекул. Чем выше температура, тем быстрее движутся молекулы. При нагревании тела расширяются (молекулы разбегаются), при охлаждении — сжимаются.</p>
+                    
+                    <h4>Абсолютный ноль</h4>
+                    <p>При температуре -273°C (0 Кельвинов) тепловое движение молекул полностью прекращается. Это самая низкая возможная температура, достичь её невозможно, но можно приблизиться сколь угодно близко.</p>
+                    
+                    <h4>Агрегатные состояния вещества</h4>
+                    <ul>
+                        <li><strong>Твёрдое тело:</strong> сохраняет форму и объём. Молекулы расположены в кристаллической решётке и только колеблются.</li>
+                        <li><strong>Жидкость:</strong> сохраняет объём, но не форму. Молекулы могут перескакивать, есть ближний порядок.</li>
+                        <li><strong>Газ:</strong> не сохраняет ни форму, ни объём. Молекулы далеко друг от друга, движутся хаотически.</li>
+                    </ul>
+                    
+                    <h4>Кристаллические и аморфные тела</h4>
+                    <p>В кристаллических телах (соль, алмаз, металлы, лёд) атомы расположены строго упорядоченно — это называется дальним порядком. В аморфных телах (стекло, смола, пластилин, воск) есть только ближний порядок — как в жидкостях. Поэтому аморфные тела иногда называют переохлаждёнными жидкостями.</p>
+                    
+                    <div class="fact-box">
+                        <strong>📊 ДЛЯ СРАВНЕНИЯ:</strong>
+                        <p>🧂 Поваренная соль — кристалл, правильные кубики</p>
+                        <p>💎 Алмаз — кристалл, очень твёрдый из-за прочных связей</p>
+                        <p>🥃 Стекло — аморфное, при нагревании постепенно размягчается</p>
+                        <p>🍬 Леденец — аморфный, может быть прозрачным</p>
+                    </div>
+                `,
+                shortTheory: `
+                    <h3>Главное о строении вещества</h3>
+                    <p>🔹 <strong>Всё состоит из частиц</strong> — молекул и атомов. Они невероятно малы: в песчинке больше атомов, чем звёзд во Вселенной.</p>
+                    
+                    <p>🔹 <strong>Частицы непрерывно движутся</strong>. В твёрдых телах — дрожат на месте, в жидкостях — перескакивают, в газах — летают с огромными скоростями (до 1700 м/с).</p>
+                    
+                    <p>🔹 <strong>Температура — это скорость движения</strong>. Чем выше температура, тем быстрее движутся молекулы. При нагревании тела расширяются, при охлаждении — сжимаются.</p>
+                    
+                    <p>🔹 <strong>Доказательства:</strong> диффузия (запах духов), броуновское движение (хаотичное движение пыльцы под микроскопом), растворение.</p>
+                    
+                    <p>🔹 <strong>Три состояния:</strong> твёрдое (сохраняет форму), жидкое (сохраняет объём), газообразное (занимает весь объём).</p>
+                    
+                    <div class="fact-box">
+                        <strong>❄️ Абсолютный ноль:</strong> -273°C — температура, при которой движение молекул полностью останавливается.
+                    </div>
+                `
+            },
+            {
+                class: 7,
+                title: '💧 Диффузия',
+                shortTitle: 'Диффузия',
+                description: 'Как и почему смешиваются вещества',
+                icon: '💧',
+                fullTheory: `
+                    <h3>Что такое диффузия?</h3>
+                    <p><strong>Диффузия</strong> — это явление самопроизвольного проникновения молекул одного вещества между молекулами другого. Происходит из-за непрерывного хаотического движения молекул.</p>
+                    
+                    <div class="fact-box">
+                        <strong>👃 ПРОСТОЙ ПРИМЕР:</strong> Когда вы открываете духи в одном конце комнаты, через некоторое время запах чувствуется по всей комнате. Это молекулы духов разлетелись между молекулами воздуха.
+                    </div>
+                    
+                    <h4>Почему это происходит?</h4>
+                    <p>Представьте, что в комнату запустили мух (молекулы одного вещества) и комаров (молекулы другого). Они будут постоянно сталкиваться и перемешиваться, потому что хаотически движутся. Никто не приказывает им смешиваться — это происходит само собой.</p>
+                    
+                    <h4>Скорость диффузии</h4>
+                    <p>Скорость диффузии зависит от нескольких факторов:</p>
+                    
+                    <h5>1. Температура</h5>
+                    <p>Чем выше температура, тем быстрее движутся молекулы, тем быстрее происходит диффузия. В горячем чае сахар растворяется быстрее, чем в холодном. В холодильнике продукты пахнут слабее, потому что диффузия замедляется.</p>
+                    
+                    <h5>2. Агрегатное состояние</h5>
+                    <ul>
+                        <li><strong>В газах</strong> диффузия происходит быстрее всего (секунды) — молекулы далеко друг от друга и ничто не мешает их движению</li>
+                        <li><strong>В жидкостях</strong> диффузия медленнее (минуты, часы) — молекулы расположены плотнее и мешают друг другу</li>
+                        <li><strong>В твёрдых телах</strong> диффузия очень медленная (годы, тысячелетия) — молекулы прочно связаны и только колеблются</li>
+                    </ul>
+                    
+                    <h5>3. Масса и размер молекул</h5>
+                    <p>Лёгкие и маленькие молекулы диффундируют быстрее тяжёлых и крупных. Например, водород (самый лёгкий газ) диффундирует очень быстро, а пары йода (тяжёлые) — медленнее.</p>
+                    
+                    <div class="formula">
+                        <div class="formula-text">v ∼ √(T/m)</div>
+                        <div class="formula-desc">Скорость диффузии пропорциональна корню из температуры и обратно пропорциональна корню из массы молекул</div>
+                    </div>
+                    
+                    <h4>Примеры диффузии в жизни</h4>
+                    <ul>
+                        <li><strong>Газы:</strong> запах духов, дыма, жареной картошки распространяется по кухне</li>
+                        <li><strong>Жидкости:</strong> марганцовка или краска в воде равномерно распределяются</li>
+                        <li><strong>Быт:</strong> засолка огурцов (соль проникает внутрь), заваривание чая, растворение сахара</li>
+                        <li><strong>Промышленность:</strong> сварка металлов (атомы проникают друг в друга), диффузионное покрытие</li>
+                    </ul>
+                    
+                    <h4>Диффузия в природе</h4>
+                    <ul>
+                        <li><strong>Дыхание:</strong> кислород из воздуха проникает в кровь через стенки лёгочных пузырьков, а углекислый газ выходит обратно</li>
+                        <li><strong>Питание растений:</strong> корни всасывают воду и минеральные вещества из почвы</li>
+                        <li><strong>Обоняние:</strong> молекулы пахучих веществ попадают в нос и раздражают рецепторы</li>
+                        <li><strong>Распространение загрязнений</strong> в атмосфере и водоёмах</li>
+                    </ul>
+                    
+                    <h4>Осмос — особый случай диффузии</h4>
+                    <p><strong>Осмос</strong> — это диффузия через полупроницаемую мембрану (которая пропускает только определённые молекулы). Клетки живых организмов питаются благодаря осмосу. Корни растений всасывают воду именно так. Если посыпать огурец солью, он "пустит сок" — вода выходит из клеток наружу из-за осмоса.</p>
+                    
+                    <div class="fact-box">
+                        <strong>⏱️ СКОРОСТЬ ДИФФУЗИИ В ЦИФРАХ:</strong>
+                        <p>👃 Запах духов по комнате (3-5 метров) — 1-2 секунды</p>
+                        <p>🍵 Заваривание чая в кипятке — 2-3 минуты</p>
+                        <p>🥒 Соление огурцов — 1-2 дня</p>
+                        <p>🧂 Проникновение соли в толщу мяса — несколько дней</p>
+                        <p>🧱 Диффузия золота в свинец (слипание) — несколько лет</p>
+                    </div>
+                `,
+                shortTheory: `
+                    <h3>Диффузия простыми словами</h3>
+                    <p>🌟 <strong>Диффузия</strong> — это когда вещества смешиваются сами по себе, без перемешивания. Частицы одного вещества залезают между частицами другого.</p>
+                    
+                    <p>🌟 <strong>Почему это происходит?</strong> Потому что частицы всё время движутся и сталкиваются, постепенно расползаясь по всему объёму. Это как если бы в комнату запустить мух — они быстро разлетятся по углам.</p>
+                    
+                    <p>🌟 <strong>От чего зависит скорость?</strong></p>
+                    <ul>
+                        <li>Температура: в тепле быстрее (в горячем чае сахар растворяется быстрее)</li>
+                        <li>Состояние: в газах быстрее всего, в жидкостях медленнее, в твёрдых телах — очень медленно</li>
+                    </ul>
+                    
+                    <p>🌟 <strong>Где встречается:</strong> запах духов (газы), заварка чая (жидкости), соление огурцов (жидкость + твёрдое), дыхание (в лёгких), питание растений.</p>
+                    
+                    <div class="fact-box">
+                        <strong>⏱️ ЗАПОМНИ ВРЕМЕНА:</strong>
+                        <p>Секунды — запах по комнате</p>
+                        <p>Минуты — заваривается чай</p>
+                        <p>Часы/дни — солятся огурцы</p>
+                        <p>Годы — слипаются металлы</p>
+                    </div>
+                `
+            },
+            {
+                class: 7,
+                title: '🤝 Взаимодействие молекул',
+                shortTitle: 'Взаимодействие молекул',
+                description: 'Притяжение и отталкивание между частицами',
+                icon: '🤝',
+                fullTheory: `
+                    <h3>Силы межмолекулярного взаимодействия</h3>
+                    <p>Между молекулами одновременно действуют два вида сил: <strong>притяжение</strong> и <strong>отталкивание</strong>. Природа этих сил — электромагнитная (взаимодействие заряженных частиц, входящих в состав атомов).</p>
+                    
+                    <h4>Как это работает?</h4>
+                    <p>Представьте, что молекулы — это люди на вечеринке:</p>
+                    <ul>
+                        <li>На большом расстоянии они не замечают друг друга (силы нет)</li>
+                        <li>На среднем расстоянии им комфортно, они держатся за руки (притяжение)</li>
+                        <li>Если подойти слишком близко, они начинают толкаться (отталкивание)</li>
+                    </ul>
+                    
+                    <h4>Зависимость от расстояния</h4>
+                    <ul>
+                        <li>На больших расстояниях (больше 10⁻⁹ м) силы практически отсутствуют</li>
+                        <li>При сближении (до ≈ 3·10⁻¹⁰ м) начинает преобладать <strong>притяжение</strong></li>
+                        <li>При очень близких расстояниях (меньше 10⁻¹⁰ м) резко возрастает <strong>отталкивание</strong></li>
+                    </ul>
+                    
+                    <div class="formula">
+                        <div class="formula-text">F<sub>пр</sub> ∼ 1/r⁷</div>
+                        <div class="formula-text">F<sub>от</sub> ∼ 1/r¹³</div>
+                        <div class="formula-desc">Силы быстро убывают с расстоянием, но отталкивание убывает ещё быстрее</div>
+                        <div class="formula-desc">r — расстояние между центрами молекул</div>
+                    </div>
+                    
+                    <h4>Почему тела не распадаются?</h4>
+                    <p>Именно благодаря притяжению молекул твёрдые тела и жидкости сохраняют свою форму. Чтобы разорвать стальную проволоку, нужно преодолеть силы притяжения между миллионами молекул. Эти силы огромны!</p>
+                    
+                    <div class="fact-box">
+                        <strong>💪 ПРИМЕР СИЛЫ ПРИТЯЖЕНИЯ:</strong>
+                        <p>🕷️ Паутина прочнее стали, потому что молекулы белка очень сильно притягиваются друг к другу.</p>
+                    </div>
+                    
+                    <h4>Почему тела трудно сжать?</h4>
+                    <p>При сжатии молекулы сближаются, и начинают действовать силы отталкивания. Они резко возрастают при уменьшении расстояния, поэтому жидкости и твёрдые тела практически несжимаемы.</p>
+                    
+                    <div class="fact-box">
+                        <strong>📏 ДЛЯ СРАВНЕНИЯ:</strong> Чтобы сжать воду всего на 1%, нужно создать давление как от 200 автомобилей, поставленных друг на друга на крышку стакана!
+                    </div>
+                    
+                    <h4>Смачивание</h4>
+                    <p><strong>Смачивание</strong> — это явление, когда жидкость растекается по поверхности твёрдого тела. Оно зависит от того, какие силы больше:</p>
+                    <ul>
+                        <li><strong>Смачивает</strong> (растекается) — если притяжение между молекулами жидкости и твёрдого тела сильнее, чем между молекулами самой жидкости (вода на чистом стекле)</li>
+                        <li><strong>Не смачивает</strong> (собирается в капли) — если притяжение между молекулами жидкости сильнее (ртуть на стекле, вода на жирной поверхности, на воске)</li>
+                    </ul>
+                    
+                    <h4>Капиллярность</h4>
+                    <p><strong>Капиллярность</strong> — это подъём или опускание жидкости в тонких трубках (капиллярах) из-за взаимодействия молекул. Благодаря этому вода поднимается по стеблям растений от корней к листьям, промокательная бумага впитывает чернила.</p>
+                    
+                    <h4>Поверхностное натяжение</h4>
+                    <p>Молекулы на поверхности жидкости испытывают притяжение только внутрь жидкости (сверху их никто не тянет), поэтому поверхность ведёт себя как упругая плёнка. Благодаря этому:</p>
+                    <ul>
+                        <li>Водомерка может бегать по воде</li>
+                        <li>Капли дождя имеют шарообразную форму</li>
+                        <li>Можно осторожно положить иголку на поверхность воды</li>
+                        <li>Мыльные пузыри держатся</li>
+                    </ul>
+                    
+                    <div class="fact-box">
+                        <strong>🧪 ИНТЕРЕСНО:</strong> Поверхностное натяжение воды — одно из самых высоких среди жидкостей. Только ртуть имеет большее (поэтому ртутные капли такие круглые).
+                    </div>
+                `,
+                shortTheory: `
+                    <h3>Молекулы: друзья или враги?</h3>
+                    <p>🤝 <strong>На среднем расстоянии</strong> молекулы притягиваются — поэтому предметы не рассыпаются на отдельные атомы. Представь, что молекулы держатся за руки.</p>
+                    
+                    <p>💥 <strong>Если подойти слишком близко</strong>, они начинают отталкиваться — поэтому нельзя сжать воду или стальной шарик. Молекулы толкаются, если подойти слишком близко.</p>
+                    
+                    <p>💧 <strong>Смачивание</strong> — это когда молекулам жидкости больше нравится прилипать к твёрдому телу, чем друг к другу. Капля растекается (вода на чистом стекле).</p>
+                    
+                    <p>🧪 <strong>Несмачивание</strong> — когда молекулам жидкости больше нравится быть друг с другом, капля собирается в шарик (ртуть на стекле, вода на жирной поверхности).</p>
+                    
+                    <p>🕷️ <strong>Поверхностное натяжение</strong> — молекулы на поверхности держатся особенно крепко, образуя упругую плёнку. Поэтому водомерка бегает по воде.</p>
+                    
+                    <div class="fact-box">
+                        <strong>🌿 Капиллярность:</strong> Вода поднимается по тонким трубочкам — так растения пьют воду.
+                    </div>
+                `
+            },
+            {
+                class: 7,
+                title: '🌍 Сила тяжести',
+                shortTitle: 'Сила тяжести',
+                description: 'Почему всё падает вниз и как вес прогибает опору',
+                icon: '🌍',
+                fullTheory: `
+                    <h3>Закон всемирного тяготения</h3>
+                    <p>Все тела во Вселенной притягиваются друг к другу. Сила гравитационного притяжения прямо пропорциональна произведению масс тел и обратно пропорциональна квадрату расстояния между ними.</p>
+                    
+                    <div class="formula">
+                        <div class="formula-text">F = G · (m₁·m₂)/R²</div>
+                        <div class="formula-desc">G = 6,67·10⁻¹¹ Н·м²/кг² — гравитационная постоянная</div>
+                        <div class="formula-desc">m₁, m₂ — массы тел (кг), R — расстояние между центрами тел (м)</div>
+                    </div>
+                    
+                    <p>Эту формулу открыл Исаак Ньютон в XVII веке. Гравитационная постоянная G очень мала, поэтому мы замечаем притяжение только от огромных тел (Земля, Солнце, планеты). Два яблока практически не притягиваются друг к другу.</p>
+                    
+                    <h4>Сила тяжести на Земле</h4>
+                    <p><strong>Сила тяжести</strong> — это сила, с которой Земля притягивает к себе тело. Для тел вблизи поверхности Земли формула упрощается:</p>
+                    
+                    <div class="formula">
+                        <div class="formula-text">F<sub>тяж</sub> = m · g</div>
+                        <div class="formula-desc">g ≈ 9,8 Н/кг ≈ 10 Н/кг — ускорение свободного падения</div>
+                        <div class="formula-desc">m — масса тела (кг)</div>
+                    </div>
+                    
+                    <h4>Что означают буквы</h4>
+                    <ul>
+                        <li><strong>F</strong> — сила тяжести (в Ньютонах, Н). Это то, с чем тело давит на опору или растягивает подвес.</li>
+                        <li><strong>m</strong> — масса тела (в килограммах, кг). Количество вещества в теле. Масса не зависит от места: на Земле, на Луне, в космосе масса одна и та же.</li>
+                        <li><strong>g</strong> — ускорение свободного падения (в Н/кг или м/с²). Показывает, с какой силой планета притягивает каждый килограмм массы.</li>
+                    </ul>
+                    
+                    <h4>От чего зависит g</h4>
+                    <ul>
+                        <li><strong>От массы планеты:</strong> чем массивнее планета, тем больше g</li>
+                        <li><strong>От радиуса планеты:</strong> чем дальше от центра, тем меньше g</li>
+                        <li><strong>От высоты:</strong> в горах g немного меньше</li>
+                        <li><strong>От широты:</strong> на полюсах g = 9,83 Н/кг (ближе к центру Земли), на экваторе g = 9,78 Н/кг (дальше от центра + вращение)</li>
+                    </ul>
+                    
+                    <div class="fact-box">
+                        <strong>🌍 g НА РАЗНЫХ НЕБЕСНЫХ ТЕЛАХ:</strong>
+                        <p>🌕 Луна: g = 1,6 Н/кг (в 6 раз меньше земного)</p>
+                        <p>🌍 Земля: g = 9,8 Н/кг (эталон)</p>
+                        <p>🔴 Марс: g = 3,7 Н/кг (в 2,6 раза меньше)</p>
+                        <p>🪐 Юпитер: g = 24,8 Н/кг (в 2,5 раза больше)</p>
+                        <p>☀️ Солнце: g = 274 Н/кг (в 28 раз больше) — вы бы весили как небольшая машинка!</p>
+                    </div>
+                    
+                    <h4>Вес тела</h4>
+                    <p><strong>Вес</strong> — это сила, с которой тело действует на опору или подвес. В физике важно различать:</p>
+                    <ul>
+                        <li><strong>Сила тяжести</strong> — это сила, с которой Земля тянет тело вниз</li>
+                        <li><strong>Вес</strong> — это сила, с которой тело давит на опору</li>
+                    </ul>
+                    
+                    <p>Если тело неподвижно или движется равномерно, вес равен силе тяжести: P = mg.</p>
+                    <p>Если тело движется с ускорением вверх (например, в лифте, который начинает подниматься), вес становится больше — мы чувствуем перегрузку.</p>
+                    <p>Если тело движется с ускорением вниз (лифт начинает опускаться), вес становится меньше — мы чувствуем лёгкость.</p>
+                    
+                    <h4>Невесомость</h4>
+                    <p><strong>Невесомость</strong> — это состояние, когда вес тела равен нулю. Это происходит, если тело движется только под действием силы тяжести (свободно падает). При этом сила тяжести продолжает действовать!</p>
+                    
+                    <p>Космонавты на МКС находятся в невесомости не потому, что нет притяжения (оно составляет ≈ 90% от земного), а потому что они всё время падают на Землю вместе со станцией. МКС падает, но промахивается мимо Земли из-за огромной боковой скорости.</p>
+                    
+                    <h4>Деформация опоры под весом</h4>
+                    <p>В реальности любая опора немного прогибается под весом тела. Чем больше вес, тем глубже прогиб. На твёрдых поверхностях прогиб незаметен, но на мягких (снег, песок, матрас) его хорошо видно.</p>
+                    
+                    <div class="fact-box">
+                        <strong>🏋️ ПРИМЕР С ЛИФТОМ:</strong>
+                        <p>Если встать на весы в лифте:</p>
+                        <p>⬆️ Лифт едет вверх — вес увеличивается (перегрузка)</p>
+                        <p>⬇️ Лифт едет вниз — вес уменьшается</p>
+                        <p>🆓 Лифт падает — невесомость (весы покажут 0)</p>
+                    </div>
+                `,
+                shortTheory: `
+                    <h3>Почему всё падает вниз?</h3>
+                    <p>🌍 Земля притягивает всё, что на ней находится. Чем массивнее предмет, тем сильнее его тянет вниз. Это называется <strong>силой тяжести</strong>.</p>
+                    
+                    <div class="formula">
+                        <div class="formula-text">F = m · g</div>
+                        <div class="formula-desc">g ≈ 10 Н/кг на Земле</div>
+                    </div>
+                    
+                    <p>⚖️ <strong>Как считать:</strong> Если масса 5 кг, то сила тяжести = 5 кг × 10 Н/кг = 50 Н (ньютонов). Примерно такую силу прикладываешь, когда держишь пакет с 5 литрами воды.</p>
+                    
+                    <p><strong>Важно:</strong> Масса у тебя одна и та же везде, а вот <strong>вес</strong> (сила, с которой ты давишь на опору) зависит от планеты.</p>
+                    
+                    <p>🌙 На Луне ты весил бы в 6 раз меньше (g=1,6), а на Юпитере — в 2,5 раза больше (g=24,8). Ты бы не смог встать на Юпитере!</p>
+                    
+                    <p>🎢 В прыжке ты на мгновение в невесомости — сила тяжести есть, но ты не давишь на опору. Вес исчезает, но притяжение остаётся.</p>
+                    
+                    <p>🚀 Космонавты в невесомости не потому, что нет притяжения, а потому что они всё время падают на Землю вместе с кораблём.</p>
+                    
+                    <div class="fact-box">
+                        <strong>📊 ПРИМЕРЫ ВЕСА (для человека 60 кг):</strong>
+                        <p>🌕 На Луне: 60 × 1.6 = 96 Н (как 10 кг на Земле)</p>
+                        <p>🌍 На Земле: 60 × 9.8 = 588 Н (нормально)</p>
+                        <p>🪐 На Юпитере: 60 × 24.8 = 1488 Н (как 150 кг)</p>
+                    </div>
+                `
+            },
+            {
+                class: 7,
+                title: '⚡ Сила упругости',
+                shortTitle: 'Сила упругости',
+                description: 'Закон Гука, пружины, деформация',
+                icon: '⚡',
+                fullTheory: `
+                    <h3>Деформация</h3>
+                    <p><strong>Деформация</strong> — это изменение формы или размеров тела под действием внешних сил. Мы сталкиваемся с деформацией постоянно: сжимаем пружину, гнём проволоку, жмём на подушку, прыгаем на батуте.</p>
+                    
+                    <h4>Виды деформации</h4>
+                    <ul>
+                        <li><strong>Упругая деформация</strong> — исчезает после прекращения действия силы. Тело возвращается в исходную форму. Примеры: пружина, резина, стальная линейка, лук, батут.</li>
+                        <li><strong>Пластическая деформация</strong> — остаётся после снятия нагрузки. Тело не возвращается обратно. Примеры: пластилин, согнутая проволока, жвачка, лепёшка из теста.</li>
+                    </ul>
+                    
+                    <h4>Закон Гука</h4>
+                    <p>Роберт Гук (английский физик XVII века) установил, что при упругой деформации сила упругости прямо пропорциональна удлинению (сжатию) тела.</p>
+                    
+                    <div class="formula">
+                        <div class="formula-text">F<sub>упр</sub> = k · |Δx|</div>
+                        <div class="formula-desc">k — жёсткость тела (Н/м)</div>
+                        <div class="formula-desc">Δx — изменение длины (м): Δx = |x - x₀|</div>
+                    </div>
+                    
+                    <h4>Что означают буквы</h4>
+                    <ul>
+                        <li><strong>F<sub>упр</sub></strong> — сила упругости (в Ньютонах). Это сила, с которой деформированное тело действует на то, что его деформирует. Если растягивать пружину, она тянет руку обратно.</li>
+                        <li><strong>k</strong> — жёсткость (в Н/м). Показывает, насколько упругое тело. Чем больше k, тем труднее растянуть пружину. У тугой пружины k большое, у мягкой резинки — маленькое.</li>
+                        <li><strong>Δx</strong> — абсолютное удлинение (в метрах). На сколько изменилась длина тела по сравнению с исходной.</li>
+                    </ul>
+                    
+                    <h4>Природа силы упругости</h4>
+                    <p>При деформации расстояние между молекулами изменяется. Возникают силы межмолекулярного взаимодействия, стремящиеся вернуть тело в исходное состояние. Это как если бы молекулы были соединены миллионами крошечных пружинок.</p>
+                    
+                    <p>Когда мы растягиваем пружину, мы увеличиваем расстояние между молекулами металла — возникает притяжение. Когда сжимаем — молекулы сближаются — возникает отталкивание.</p>
+                    
+                    <h4>Жёсткость разных тел</h4>
+                    <ul>
+                        <li><strong>Резинка для волос</strong> — ≈ 10 Н/м (очень мягкая, легко тянется)</li>
+                        <li><strong>Пружина в авторучке</strong> — ≈ 100 Н/м (средняя, щёлкает при нажатии)</li>
+                        <li><strong>Пружина дивана</strong> — ≈ 1000 Н/м (жёсткая, держит вес человека)</li>
+                        <li><strong>Амортизатор велосипеда</strong> — ≈ 10 000 Н/м</li>
+                        <li><strong>Трос подъёмного крана</strong> — миллионы Н/м (почти не растягивается)</li>
+                    </ul>
+                    
+                    <h4>Примеры силы упругости в жизни</h4>
+                    <ul>
+                        <li><strong>Пружины</strong> — в диванах, кроватях, матрасах, авторучках, дверных доводчиках</li>
+                        <li><strong>Резина</strong> — резинки для волос, жгуты, шины, эспандеры</li>
+                        <li><strong>Лук и стрела</strong> — тетива запасает энергию, а затем отдаёт стреле</li>
+                        <li><strong>Батут</strong> — прогибается под прыгуном и выбрасывает его вверх</li>
+                        <li><strong>Спортивный инвентарь</strong> — теннисная ракетка, хоккейная клюшка (гнутся и "стреляют")</li>
+                    </ul>
+                    
+                    <h4>Предел упругости</h4>
+                    <p>Если деформация слишком велика, закон Гука перестаёт выполняться, и тело может разрушиться или получить остаточную деформацию. Например, если сильно согнуть скрепку, она уже не выпрямится обратно — это пластическая деформация.</p>
+                    
+                    <div class="fact-box">
+                        <strong>⚡ КОЛЕБАНИЯ ПРУЖИНЫ:</strong>
+                        <p>Период колебаний груза на пружине: T = 2π√(m/k)</p>
+                        <p>Тяжёлый груз — медленные колебания</p>
+                        <p>Лёгкий груз — быстрые колебания</p>
+                        <p>Жёсткая пружина — быстрые колебания</p>
+                        <p>Мягкая пружина — медленные колебания</p>
+                    </div>
+                `,
+                shortTheory: `
+                    <h3>Почему пружина возвращается?</h3>
+                    <p>🔙 Когда ты сжимаешь или растягиваешь упругое тело, в нём возникает сила, которая хочет вернуть всё обратно. Это как если бы внутри были миллионы маленьких резиночек, которые натягиваются.</p>
+                    
+                    <div class="formula">
+                        <div class="formula-text">F = k · Δx</div>
+                        <div class="formula-desc">Сила упругости = жёсткость × растяжение</div>
+                    </div>
+                    
+                    <p>📏 <strong>Закон Гука:</strong> Во сколько раз сильнее растянул пружину, во столько раз выросла сила упругости. Зависимость прямая.</p>
+                    
+                    <p>💪 <strong>Жёсткость (k)</strong> — это характеристика пружины. Если пружина жёсткая (большое k), её трудно растянуть — она сильно сопротивляется. Если мягкая (маленькое k), тянется легко.</p>
+                    
+                    <p>🧪 <strong>Важно:</strong> Если перестараться и растянуть слишком сильно, пружина уже не сожмётся обратно — это пластическая деформация. Так ведёт себя пластилин или согнутая скрепка.</p>
+                    
+                    <p>🪁 <strong>Где встречается:</strong> Лук и стрела, батут, рессоры в машине, диван, кровать, прищепка, дверные петли, амортизаторы велосипеда, резинки для волос.</p>
+                    
+                    <div class="fact-box">
+                        <strong>🎯 СРАВНЕНИЕ ЖЁСТКОСТИ:</strong>
+                        <p>💇 Резинка для волос: 10 Н/м (очень мягкая)</p>
+                        <p>✒️ Пружина в ручке: 100 Н/м (средняя)</p>
+                        <p>🛋️ Пружина дивана: 1000 Н/м (жёсткая)</p>
+                        <p>🏗️ Трос крана: миллионы Н/м (огромная)</p>
+                    </div>
+                `
+            },
+            {
+                class: 7,
+                title: '⚖️ Давление',
+                shortTitle: 'Давление',
+                description: 'Как сила распределяется по площади',
+                icon: '⚖️',
+                fullTheory: `
+                    <h3>Что такое давление?</h3>
+                    <p><strong>Давление</strong> — это физическая величина, равная отношению силы, действующей перпендикулярно поверхности, к площади этой поверхности.</p>
+                    
+                    <div class="formula">
+                        <div class="formula-text">p = F / S</div>
+                        <div class="formula-desc">p — давление (Паскаль, Па)</div>
+                        <div class="formula-desc">F — сила, перпендикулярная поверхности (Н)</div>
+                        <div class="formula-desc">S — площадь поверхности (м²)</div>
+                    </div>
+                    
+                    <h4>Что означают буквы</h4>
+                    <ul>
+                        <li><strong>p</strong> — давление (в паскалях, Па). Показывает, какая сила приходится на каждый квадратный метр поверхности. 1 Па = 1 Н/м².</li>
+                        <li><strong>F</strong> — сила, действующая перпендикулярно поверхности (в ньютонах, Н).</li>
+                        <li><strong>S</strong> — площадь поверхности (в квадратных метрах, м²).</li>
+                    </ul>
+                    
+                    <h4>Единицы давления</h4>
+                    <p>Кроме паскаля, часто используют другие единицы:</p>
+                    <ul>
+                        <li>1 гПа = 100 Па (гектопаскаль)</li>
+                        <li>1 кПа = 1000 Па (килопаскаль)</li>
+                        <li>1 МПа = 1 000 000 Па (мегапаскаль)</li>
+                        <li>1 атмосфера ≈ 100 000 Па (давление воздуха на уровне моря)</li>
+                        <li>1 мм рт.ст. ≈ 133 Па (единица для измерения атмосферного давления)</li>
+                    </ul>
+                    
+                    <h4>От чего зависит давление</h4>
+                    <ul>
+                        <li><strong>От силы:</strong> чем больше сила, тем больше давление (прямая пропорциональность). Если вдвое увеличить силу, давление тоже удвоится.</li>
+                        <li><strong>От площади:</strong> чем больше площадь, тем меньше давление (обратная пропорциональность). Если вдвое увеличить площадь, давление уменьшится вдвое.</li>
+                    </ul>
+                    
+                    <h4>Примеры из жизни</h4>
+                    <ul>
+                        <li><strong>Острый нож:</strong> маленькая площадь лезвия → огромное давление → легко режет</li>
+                        <li><strong>Тупой нож:</strong> большая площадь → маленькое давление → режет хуже</li>
+                        <li><strong>Гвоздь:</strong> острый конец легко входит в стену (маленькая площадь), шляпка не входит (большая площадь)</li>
+                        <li><strong>Гусеницы танка:</strong> большая площадь → маленькое давление → не проваливается в грязь</li>
+                        <li><strong>Лыжи:</strong> большая площадь → маленькое давление → не тонут в снегу</li>
+                        <li><strong>Шипы на подошвах:</strong> маленькая площадь → большое давление → для сцепления со льдом</li>
+                        <li><strong>Фундамент здания:</strong> широкий, чтобы давление на грунт было маленьким</li>
+                        <li><strong>Иголка:</strong> легко шьёт, потому что острая (маленькая площадь)</li>
+                    </ul>
+                    
+                    <div class="fact-box">
+                        <strong>📊 ПРИМЕР РАСЧЁТА:</strong>
+                        <p>Человек массой 60 кг стоит на полу. Сила тяжести F = mg = 600 Н. Площадь подошв ≈ 300 см² = 0,03 м².</p>
+                        <p>Давление p = 600 / 0,03 = 20 000 Па = 20 кПа.</p>
+                        <p>Если встать на одну ногу, площадь уменьшится вдвое → давление станет 40 кПа.</p>
+                    </div>
+                    
+                    <h4>Давление в природе</h4>
+                    <ul>
+                        <li><strong>Комары и осы</strong> имеют острое жало (очень маленькая площадь), чтобы создавать огромное давление и прокалывать кожу</li>
+                        <li><strong>Верблюды</strong> имеют широкие ступни, чтобы не проваливаться в песок</li>
+                        <li><strong>Лоси</strong> могут ходить по болоту из-за широких копыт</li>
+                        <li><strong>Кактусы</strong> имеют иголки — маленькая площадь → большое давление → защита</li>
+                        <li><strong>Ступни слонов</strong> очень широкие — при огромном весе давление на грунт не больше, чем у человека</li>
+                    </ul>
+                    
+                    <h4>Способы изменения давления</h4>
+                    <p>В технике давление либо увеличивают, либо уменьшают в зависимости от задачи:</p>
+                    <ul>
+                        <li><strong>Увеличивают:</strong> ножи, ножницы, гвозди, иглы, пилы, шипы, зубы</li>
+                        <li><strong>Уменьшают:</strong> фундаменты, гусеницы, лыжи, колёса (чем шире, тем меньше давление на грунт), подушки, матрасы</li>
+                    </ul>
+                    
+                    <div class="fact-box">
+                        <strong>🐘 СРАВНЕНИЕ:</strong>
+                        <p>Человек (60 кг) — давление 20 кПа</p>
+                        <p>Слон (4000 кг) — давление 25 кПа (почти как у человека, потому что ступни огромные)</p>
+                        <p>Женщина на каблуке (50 кг) — давление до 500 кПа (каблук может пробить линолеум)</p>
+                    </div>
+                    
+                    <h4>Давление и прочность</h4>
+                    <p>Каждый материал может выдержать определённое давление. Если его превысить, материал разрушается. На этом основаны все процессы резания, штамповки, ковки металлов.</p>
+                `,
+                shortTheory: `
+                    <h3>Давление: сила на квадратик</h3>
+                    <p>📌 <strong>Давление</strong> показывает, какая сила приходится на каждый квадратный метр (или сантиметр) поверхности.</p>
+                    
+                    <div class="formula">
+                        <div class="formula-text">p = F / S</div>
+                        <div class="formula-desc">Давление = Сила / Площадь</div>
+                    </div>
+                    
+                    <p>🗡️ <strong>Острый нож:</strong> Сила та же, но площадь маленькая, поэтому давление огромное — легко режет. Тупой нож режет хуже, потому что площадь больше.</p>
+                    
+                    <p>🚜 <strong>Танк на гусеницах:</strong> Огромный вес распределяется по большой площади гусениц, поэтому давление маленькое — танк не проваливается в грязь.</p>
+                    
+                    <p>❄️ <strong>Лыжи:</strong> Человек на лыжах не проваливается в снег, потому что вес распределяется по длине лыж, а не по подошвам ботинок.</p>
+                    
+                    <p>🏗️ <strong>Фундамент здания:</strong> Делают широким, чтобы дом не провалился в грунт — увеличивают площадь, уменьшают давление.</p>
+                    
+                    <p>🔨 <strong>Гвоздь:</strong> Острый конец легко входит в стену (маленькая площадь), а шляпка не входит (большая площадь).</p>
+                    
+                    <div class="fact-box">
+                        <strong>⚡ ГЛАВНОЕ ПРАВИЛО:</strong>
+                        <p>Чем меньше площадь, тем больше давление при той же силе.</p>
+                        <p>Острые предметы легче проникают в материал.</p>
+                    </div>
+                `
+            }
+        ];
+
+        // ==================== ПЕРЕМЕННЫЕ АНИМАЦИЙ ====================
+        let springY = 250;
+        let springV = 0;
+        let isDragging = false;
+        let dragY = 250;
+        let sink = 0;
+        let sinkV = 0;
+        let pressSink = 0;
+        let pressV = 0;
+        let particles = [];
+        let diffParticles = [];
+
+        // ==================== НАВИГАЦИЯ ====================
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            if (id === 'main') {
+                document.querySelector('.nav-link').classList.add('active');
+            }
+        }
+
+        function showClass(classNum) {
+            const container = document.getElementById('topicsContainer');
+            const filtered = topics.filter(t => t.class === classNum);
+            
+            container.innerHTML = '';
+            filtered.forEach((topic, index) => {
+                const card = document.createElement('div');
+                card.className = 'topic-card';
+                card.onclick = () => showTopic(topics.indexOf(topic));
+                card.innerHTML = `
+                    <div class="topic-icon">${topic.icon}</div>
+                    <h3>${topic.shortTitle}</h3>
+                    <p>${topic.description}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showTopic(index) {
+            const page = document.getElementById(`topic-${index}`);
+            const topic = topics[index];
+            
+            page.innerHTML = `
+                <div class="topic-page">
+                    <button class="back-btn" onclick="showPage('main'); showClass(${topic.class})">← Назад к темам</button>
+                    
+                    <div class="topic-header">
+                        <h1>${topic.title}</h1>
+                        <p>${topic.description}</p>
+                    </div>
+                    
+                    <div class="theory-toggle">
+                        <button class="toggle-btn active" onclick="switchTheory(${index}, 'full')">📚 Подробная теория</button>
+                        <button class="toggle-btn" onclick="switchTheory(${index}, 'short')">📄 Краткая теория</button>
+                    </div>
+                    
+                    <div id="theory-full-${index}" class="theory-section active">
+                        <div class="theory-content">${topic.fullTheory}</div>
+                    </div>
+                    
+                    <div id="theory-short-${index}" class="theory-section">
+                        <div class="theory-content">${topic.shortTheory}</div>
+                    </div>
+                    
+                    <div class="interactive-lab">
+                        <h3>🧪 Интерактивная лаборатория</h3>
+                        <div id="sim-${index}" class="simulation-container">
+                            ${getSimulation(index)}
+                        </div>
+                    </div>
+                    
+                    <div class="examples-section">
+                        <div class="examples-title">📊 Наглядные примеры из жизни</div>
+                        <div class="examples-grid">
+                            ${getExamples(index)}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            page.classList.add('active');
+            
+            initSimulation(index);
+        }
+
+        function switchTheory(index, mode) {
+            document.querySelectorAll(`#topic-${index} .theory-section`).forEach(s => s.classList.remove('active'));
+            document.getElementById(`theory-${mode}-${index}`).classList.add('active');
+            document.querySelectorAll(`#topic-${index} .toggle-btn`).forEach((btn, i) => {
+                btn.classList.toggle('active', (mode === 'full' && i === 0) || (mode === 'short' && i === 1));
+            });
+        }
+
+        function getSimulation(index) {
+            const topic = topics[index];
+            
+            if (topic.title.includes('⚡ Сила упругости')) {
+                return `
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>⚖️ Масса груза (кг)</label>
+                            <input type="range" id="springMass" min="0.1" max="5" value="1" step="0.1">
+                            <div class="value-display" id="springMassVal">1.0 кг</div>
+                        </div>
+                        <div class="control-group">
+                            <label>🔧 Жёсткость пружины (Н/м)</label>
+                            <input type="range" id="springK" min="10" max="200" value="50">
+                            <div class="value-display" id="springKVal">50 Н/м</div>
+                        </div>
+                        <div class="value-display" id="springPeriod">Период: 0.89 с</div>
+                    </div>
+                    <div class="visualization">
+                        <canvas id="springCanvas" width="900" height="650"></canvas>
+                    </div>
+                `;
+            }
+            
+            if (topic.title.includes('🌍 Сила тяжести')) {
+                return `
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>⚖️ Масса (кг)</label>
+                            <input type="range" id="massGrav" min="10" max="150" value="70">
+                            <div class="value-display" id="massGravVal">70 кг</div>
+                        </div>
+                        <div class="control-group">
+                            <label>🌍 Планета</label>
+                            <select id="planetGrav">
+                                <option value="1.6">🌕 Луна (легко)</option>
+                                <option value="9.8" selected>🌍 Земля</option>
+                                <option value="24.8">🪐 Юпитер (тяжело)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="visualization">
+                        <canvas id="gravityCanvas" width="900" height="650"></canvas>
+                    </div>
+                `;
+            }
+            
+            if (topic.title.includes('⚖️ Давление')) {
+                return `
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>⚖️ Сила (Н)</label>
+                            <input type="range" id="forcePress" min="100" max="3000" value="700">
+                            <div class="value-display" id="forcePressVal">700 Н</div>
+                        </div>
+                        <div class="control-group">
+                            <label>📐 Площадь (м²)</label>
+                            <input type="range" id="areaPress" min="0.05" max="0.8" value="0.15" step="0.01">
+                            <div class="value-display" id="areaPressVal">0.15 м²</div>
+                        </div>
+                    </div>
+                    <div class="visualization">
+                        <canvas id="pressureCanvas" width="900" height="650"></canvas>
+                    </div>
+                `;
+            }
+            
+            if (topic.title.includes('🔬 Строение вещества')) {
+                return `
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>🌡️ Температура</label>
+                            <input type="range" id="tempParticle" min="0" max="100" value="50">
+                            <div class="value-display" id="tempParticleVal">50%</div>
+                        </div>
+                    </div>
+                    <div class="visualization">
+                        <canvas id="particleCanvas" width="900" height="650"></canvas>
+                    </div>
+                `;
+            }
+            
+            if (topic.title.includes('💧 Диффузия')) {
+                return `
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>🌡️ Температура</label>
+                            <input type="range" id="tempDiff" min="0" max="100" value="50">
+                            <div class="value-display" id="tempDiffVal">50%</div>
+                        </div>
+                        <button class="toggle-btn" onclick="resetDiffusion()" style="background: var(--accent-blue); color: white;">🔄 Перемешать</button>
+                    </div>
+                    <div class="visualization">
+                        <canvas id="diffCanvas" width="900" height="650"></canvas>
+                    </div>
+                `;
+            }
+            
+            if (topic.title.includes('🤝 Взаимодействие молекул')) {
+                return `
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>📏 Расстояние между молекулами</label>
+                            <input type="range" id="molDist" min="50" max="400" value="220">
+                            <div class="value-display" id="molDistVal">среднее</div>
+                        </div>
+                    </div>
+                    <div class="visualization">
+                        <canvas id="molCanvas" width="900" height="650"></canvas>
+                    </div>
+                `;
+            }
+            
+            return `<div class="controls"></div><div class="visualization"></div>`;
+        }
+
+        function getExamples(index) {
+            const topic = topics[index];
+            
+            if (topic.title.includes('🔬 Строение вещества')) {
+                return `
+                    <div class="example-card">
+                        <div class="example-icon">🧊</div>
+                        <div class="example-name">Лёд</div>
+                        <div class="example-value">Твёрдое тело</div>
+                        <div class="example-desc">Молекулы воды только дрожат на месте, как студень. Поэтому лёд сохраняет форму.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">❄️</span>
+                            <span class="example-compare-text">При замерзании вода расширяется, поэтому лёд легче воды и плавает</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">💧</div>
+                        <div class="example-name">Вода</div>
+                        <div class="example-value">Жидкость</div>
+                        <div class="example-desc">Молекулы могут перескакивать с места на место, но не разлетаются — есть ближний порядок.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🌊</span>
+                            <span class="example-compare-text">Вода принимает форму сосуда, но объём сохраняет</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">💨</div>
+                        <div class="example-name">Пар</div>
+                        <div class="example-value">Газ</div>
+                        <div class="example-desc">Молекулы летают с огромными скоростями (400 м/с) и занимают весь объём.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">⚡</span>
+                            <span class="example-compare-text">Скорость молекул пара больше скорости звука!</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🧂</div>
+                        <div class="example-name">Поваренная соль</div>
+                        <div class="example-value">Кристалл</div>
+                        <div class="example-desc">Атомы расположены строго упорядоченно, образуя кубическую решётку.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">💎</span>
+                            <span class="example-compare-text">Все кристаллы имеют правильную форму из-за порядка атомов</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (topic.title.includes('💧 Диффузия')) {
+                return `
+                    <div class="example-card">
+                        <div class="example-icon">👃</div>
+                        <div class="example-name">Запах духов</div>
+                        <div class="example-value">1-2 секунды</div>
+                        <div class="example-desc">Молекулы духов разлетаются по всей комнате между молекулами воздуха.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🌬️</span>
+                            <span class="example-compare-text">В газах диффузия самая быстрая</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🍵</div>
+                        <div class="example-name">Заваривание чая</div>
+                        <div class="example-value">2-3 минуты</div>
+                        <div class="example-desc">Молекулы чая проникают между молекулами воды, окрашивая её.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">☕</span>
+                            <span class="example-compare-text">В горячей воде диффузия быстрее, чем в холодной</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🥒</div>
+                        <div class="example-name">Соление огурцов</div>
+                        <div class="example-value">1-2 дня</div>
+                        <div class="example-desc">Соль проникает внутрь огурцов, делая их солёными.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🧂</span>
+                            <span class="example-compare-text">В твёрдых телах диффузия очень медленная</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🫁</div>
+                        <div class="example-name">Дыхание</div>
+                        <div class="example-value">Постоянно</div>
+                        <div class="example-desc">Кислород из воздуха проникает в кровь через стенки лёгких.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">❤️</span>
+                            <span class="example-compare-text">Без диффузии мы бы не могли дышать</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (topic.title.includes('🤝 Взаимодействие молекул')) {
+                return `
+                    <div class="example-card">
+                        <div class="example-icon">🕷️</div>
+                        <div class="example-name">Паутина</div>
+                        <div class="example-value">Прочнее стали</div>
+                        <div class="example-desc">Молекулы белка в паутине очень сильно притягиваются друг к другу.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">💪</span>
+                            <span class="example-compare-text">Паутина толщиной с карандаш могла бы остановить самолёт</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">💧</div>
+                        <div class="example-name">Водомерка</div>
+                        <div class="example-value">Поверхностное натяжение</div>
+                        <div class="example-desc">Молекулы на поверхности воды держатся особенно крепко, образуя плёнку.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🐜</span>
+                            <span class="example-compare-text">Водомерка бегает по воде, не проваливаясь</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🧪</div>
+                        <div class="example-name">Ртуть на стекле</div>
+                        <div class="example-value">Не смачивает</div>
+                        <div class="example-desc">Молекулы ртути притягиваются друг к другу сильнее, чем к стеклу.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">💎</span>
+                            <span class="example-compare-text">Ртутные шарики собираются в круглые капли</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🌿</div>
+                        <div class="example-name">Капиллярность</div>
+                        <div class="example-value">Подъём воды</div>
+                        <div class="example-desc">Вода поднимается по тонким трубочкам из-за притяжения к стенкам.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🌳</span>
+                            <span class="example-compare-text">Так деревья поднимают воду от корней к листьям</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (topic.title.includes('🌍 Сила тяжести')) {
+                return `
+                    <div class="example-card">
+                        <div class="example-icon">🌕</div>
+                        <div class="example-name">На Луне</div>
+                        <div class="example-value">g = 1.6 Н/кг</div>
+                        <div class="example-desc">Ты весил бы в 6 раз меньше. Сможешь прыгнуть в 6 раз выше!</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🦘</span>
+                            <span class="example-compare-text">Как кенгуру на Земле</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🌍</div>
+                        <div class="example-name">На Земле</div>
+                        <div class="example-value">g = 9.8 Н/кг</div>
+                        <div class="example-desc">Привычная нам сила тяжести. Ходим нормально.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🚶</span>
+                            <span class="example-compare-text">Эталон для сравнения</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🪐</div>
+                        <div class="example-name">На Юпитере</div>
+                        <div class="example-value">g = 24.8 Н/кг</div>
+                        <div class="example-desc">Ты весил бы в 2.5 раза больше. Еле стоишь на ногах!</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🏋️</span>
+                            <span class="example-compare-text">Как если бы на тебе сидел человек</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🚀</div>
+                        <div class="example-name">Невесомость</div>
+                        <div class="example-value">P = 0</div>
+                        <div class="example-desc">В падении или на орбите вес исчезает, но сила тяжести остаётся.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">👨‍🚀</span>
+                            <span class="example-compare-text">Космонавты парят, но Земля их всё ещё притягивает</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (topic.title.includes('⚡ Сила упругости')) {
+                return `
+                    <div class="example-card">
+                        <div class="example-icon">💇</div>
+                        <div class="example-name">Резинка для волос</div>
+                        <div class="example-value">k ≈ 10 Н/м</div>
+                        <div class="example-desc">Очень мягкая, легко растягивается, медленно возвращается.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🪶</span>
+                            <span class="example-compare-text">Как перышко — почти не сопротивляется</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">✒️</div>
+                        <div class="example-name">Пружина в ручке</div>
+                        <div class="example-value">k ≈ 100 Н/м</div>
+                        <div class="example-desc">Средняя жёсткость. При нажатии щёлкает.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">📝</span>
+                            <span class="example-compare-text">Такую пружину часто нажимают пальцем</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🛋️</div>
+                        <div class="example-name">Пружина дивана</div>
+                        <div class="example-value">k ≈ 1000 Н/м</div>
+                        <div class="example-desc">Жёсткая, держит вес человека, быстро колеблется.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🪑</span>
+                            <span class="example-compare-text">На таких пружинах сидят каждый день</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🏗️</div>
+                        <div class="example-name">Трос крана</div>
+                        <div class="example-value">k ≈ 10⁶ Н/м</div>
+                        <div class="example-desc">Огромная жёсткость, почти не растягивается.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🚛</span>
+                            <span class="example-compare-text">Держит целый грузовик, растяжение — миллиметры</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (topic.title.includes('⚖️ Давление')) {
+                return `
+                    <div class="example-card">
+                        <div class="example-icon">👞</div>
+                        <div class="example-name">Человек в ботинках</div>
+                        <div class="example-value">≈ 20 кПа</div>
+                        <div class="example-desc">Маленькая площадь подошвы, остаются следы.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">👣</span>
+                            <span class="example-compare-text">На мягком грунте остаются глубокие следы</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🎿</div>
+                        <div class="example-name">Лыжник</div>
+                        <div class="example-value">≈ 5 кПа</div>
+                        <div class="example-desc">Большая площадь лыж — давление в 4 раза меньше.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">❄️</span>
+                            <span class="example-compare-text">Не проваливается в снег</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🗡️</div>
+                        <div class="example-name">Острый нож</div>
+                        <div class="example-value">≈ 100 МПа</div>
+                        <div class="example-desc">Огромное давление из-за очень маленькой площади лезвия.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🔪</span>
+                            <span class="example-compare-text">Легко режет продукты</span>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-icon">🐘</div>
+                        <div class="example-name">Слон</div>
+                        <div class="example-value">≈ 25 кПа</div>
+                        <div class="example-desc">Огромный вес, но и огромные ступни — давление как у человека.</div>
+                        <div class="example-compare">
+                            <span class="example-compare-icon">🦶</span>
+                            <span class="example-compare-text">Природа позаботилась, чтобы слон не проваливался</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            return `<div class="example-card">Примеры скоро будут</div>`;
+        }
+
+        function initSimulation(index) {
+            const topic = topics[index];
+            
+            if (topic.title.includes('⚡ Сила упругости')) {
+                initSpring();
+            } else if (topic.title.includes('🌍 Сила тяжести')) {
+                initGravity();
+            } else if (topic.title.includes('⚖️ Давление')) {
+                initPressure();
+            } else if (topic.title.includes('🔬 Строение вещества')) {
+                initParticles();
+            } else if (topic.title.includes('💧 Диффузия')) {
+                initDiffusion();
+            } else if (topic.title.includes('🤝 Взаимодействие молекул')) {
+                initMolecules();
+            }
+        }
+
+        // ==================== СИМУЛЯЦИИ ====================
+        function initSpring() {
+            const canvas = document.getElementById('springCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const w = 900, h = 650;
+            
+            const massSlider = document.getElementById('springMass');
+            const kSlider = document.getElementById('springK');
+            
+            if (massSlider) {
+                massSlider.addEventListener('input', () => {
+                    document.getElementById('springMassVal').innerHTML = massSlider.value + ' кг';
+                });
+            }
+            
+            if (kSlider) {
+                kSlider.addEventListener('input', () => {
+                    document.getElementById('springKVal').innerHTML = kSlider.value + ' Н/м';
+                });
+            }
+            
+            springY = 250;
+            springV = 0;
+            isDragging = false;
+            
+            canvas.addEventListener('mousedown', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const y = e.clientY - rect.top;
+                if (y > springY && y < springY + 60) {
+                    isDragging = true;
+                    canvas.style.cursor = 'grabbing';
+                }
+            });
+            
+            canvas.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const rect = canvas.getBoundingClientRect();
+                dragY = e.clientY - rect.top - 30;
+                dragY = Math.max(80, Math.min(420, dragY));
+            });
+            
+            canvas.addEventListener('mouseup', () => {
+                isDragging = false;
+                canvas.style.cursor = 'grab';
+            });
+            
+            function update() {
+                ctx.clearRect(0, 0, w, h);
+                
+                const m = parseFloat(massSlider?.value || 1);
+                const k = parseFloat(kSlider?.value || 50);
+                const g = 9.8;
+                
+                const equilibrium = 150 + (m * g / k) * 25;
+                
+                let targetY = equilibrium;
+                if (isDragging) targetY = dragY;
+                
+                const stiffness = 0.03 * (50 / k) * (1 / Math.sqrt(m));
+                const accel = (targetY - springY) * stiffness;
+                springV += accel;
+                springV *= 0.98;
+                springY += springV;
+                springY = Math.max(80, Math.min(420, springY));
+                
+                const period = 2 * Math.PI * Math.sqrt(m / k);
+                document.getElementById('springPeriod').innerHTML = `Период: ${period.toFixed(2)} с`;
+                
+                ctx.fillStyle = '#a0b0d0';
+                ctx.shadowBlur = 20;
+                ctx.fillRect(w/2 - 60, 30, 120, 20);
+                
+                ctx.beginPath();
+                ctx.moveTo(w/2, 50);
+                
+                for (let i = 1; i <= 16; i++) {
+                    const y = 50 + (springY - 50) * i / 16;
+                    const offset = (i % 2 === 0) ? 35 : -35;
+                    ctx.lineTo(w/2 + offset, y);
+                }
+                
+                ctx.strokeStyle = '#ffd966';
+                ctx.lineWidth = 12;
+                ctx.shadowColor = '#ffd966';
+                ctx.stroke();
+                
+                ctx.shadowColor = '#3b82f6';
+                ctx.fillStyle = '#3b82f6';
+                ctx.fillRect(w/2 - 35, springY, 70, 60);
+                
+                ctx.shadowBlur = 0;
+                ctx.font = 'bold 20px Inter';
+                ctx.fillStyle = 'white';
+                ctx.fillText(m.toFixed(1) + ' кг', w/2 - 25, springY + 35);
+                
+                requestAnimationFrame(update);
+            }
+            
+            update();
+        }
+
+        function initGravity() {
+            const canvas = document.getElementById('gravityCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const w = 900, h = 650;
+            
+            const massSlider = document.getElementById('massGrav');
+            const planetSelect = document.getElementById('planetGrav');
+            
+            if (massSlider) {
+                massSlider.addEventListener('input', () => {
+                    document.getElementById('massGravVal').innerHTML = massSlider.value + ' кг';
+                });
+            }
+            
+            sink = 0;
+            sinkV = 0;
+            
+            function update() {
+                ctx.clearRect(0, 0, w, h);
+                
+                const m = parseFloat(massSlider?.value || 70);
+                const g = parseFloat(planetSelect?.value || 9.8);
+                const weight = m * g;
+                
+                const targetSink = Math.min(weight / 20, 100);
+                
+                sinkV += (targetSink - sink) * 0.03;
+                sinkV *= 0.9;
+                sink += sinkV;
+                
+                ctx.fillStyle = '#4a5a7a';
+                ctx.fillRect(0, h - 100, w, 30);
+                
+                ctx.fillStyle = '#2f3f5c';
+                ctx.beginPath();
+                ctx.moveTo(0, h - 100);
+                
+                for (let x = 0; x <= w; x += 20) {
+                    const dist = Math.abs(x - w/2);
+                    const influence = Math.max(0, 1 - dist / 200);
+                    const y = h - 100 + sink * influence;
+                    ctx.lineTo(x, y);
+                }
+                
+                ctx.lineTo(w, h - 70);
+                ctx.lineTo(0, h - 70);
+                ctx.fill();
+                
+                ctx.shadowBlur = 30;
+                ctx.shadowColor = '#3b82f6';
+                ctx.fillStyle = '#3b82f6';
+                
+                ctx.fillRect(w/2 - 25, h - 180 - sink/2, 20, 80 + sink/2);
+                ctx.fillRect(w/2 + 5, h - 180 - sink/2, 20, 80 + sink/2);
+                ctx.fillRect(w/2 - 30, h - 280 - sink/2, 60, 100);
+                
+                ctx.beginPath();
+                ctx.arc(w/2, h - 340 - sink/2, 22, 0, Math.PI*2);
+                ctx.fill();
+                
+                ctx.shadowBlur = 0;
+                
+                ctx.font = 'bold 24px Inter';
+                ctx.fillStyle = '#3b82f6';
+                ctx.fillText(`Вес: ${Math.round(weight)} Н`, 30, 60);
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText(`Прогиб: ${sink.toFixed(1)} см`, 30, 100);
+                
+                requestAnimationFrame(update);
+            }
+            
+            update();
+        }
+
+        function initPressure() {
+            const canvas = document.getElementById('pressureCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const w = 900, h = 650;
+            
+            const forceSlider = document.getElementById('forcePress');
+            const areaSlider = document.getElementById('areaPress');
+            
+            if (forceSlider) {
+                forceSlider.addEventListener('input', () => {
+                    document.getElementById('forcePressVal').innerHTML = forceSlider.value + ' Н';
+                });
+            }
+            
+            if (areaSlider) {
+                areaSlider.addEventListener('input', () => {
+                    document.getElementById('areaPressVal').innerHTML = areaSlider.value + ' м²';
+                });
+            }
+            
+            pressSink = 0;
+            pressV = 0;
+            
+            function update() {
+                ctx.clearRect(0, 0, w, h);
+                
+                const f = parseFloat(forceSlider?.value || 700);
+                const s = parseFloat(areaSlider?.value || 0.15);
+                const pressure = f / s;
+                
+                const targetSink = Math.min(pressure / 400, 100);
+                
+                pressV += (targetSink - pressSink) * 0.03;
+                pressV *= 0.9;
+                pressSink += pressV;
+                
+                const blockWidth = 80 + s * 700;
+                const blockX = (w - blockWidth) / 2;
+                
+                ctx.fillStyle = '#4a5a7a';
+                ctx.fillRect(0, h - 100, w, 30);
+                
+                ctx.fillStyle = '#2f3f5c';
+                ctx.beginPath();
+                ctx.moveTo(0, h - 100);
+                
+                for (let x = 0; x <= w; x += 20) {
+                    if (x >= blockX - 20 && x <= blockX + blockWidth + 20) {
+                        const dist = Math.abs(x - (blockX + blockWidth/2));
+                        const influence = Math.max(0, 1 - dist / (blockWidth/2 + 50));
+                        const y = h - 100 + pressSink * influence;
+                        ctx.lineTo(x, y);
+                    } else {
+                        ctx.lineTo(x, h - 100);
+                    }
+                }
+                
+                ctx.lineTo(w, h - 70);
+                ctx.lineTo(0, h - 70);
+                ctx.fill();
+                
+                ctx.shadowBlur = 30;
+                ctx.shadowColor = '#3b82f6';
+                ctx.fillStyle = '#3b82f6';
+                ctx.fillRect(blockX, h - 140 - pressSink/2, blockWidth, 40);
+                
+                ctx.shadowBlur = 0;
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 3;
+                
+                for (let i = 0; i < 5; i++) {
+                    const x = blockX + (i + 1) * blockWidth / 6;
+                    ctx.beginPath();
+                    ctx.moveTo(x, h - 150 - pressSink/2);
+                    ctx.lineTo(x, h - 130 - pressSink/2);
+                    ctx.stroke();
+                }
+                
+                ctx.font = 'bold 24px Inter';
+                ctx.fillStyle = '#3b82f6';
+                ctx.fillText(`Давление: ${Math.round(pressure/1000)} кПа`, 30, 60);
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText(`Прогиб: ${pressSink.toFixed(1)} см`, 30, 100);
+                
+                requestAnimationFrame(update);
+            }
+            
+            update();
+        }
+
+        function initParticles() {
+            const canvas = document.getElementById('particleCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const w = 900, h = 650;
+            
+            particles = [];
+            for (let i = 0; i < 70; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 3,
+                    vy: (Math.random() - 0.5) * 3,
+                    size: 5 + Math.random() * 10
+                });
+            }
+            
+            const tempSlider = document.getElementById('tempParticle');
+            if (tempSlider) {
+                tempSlider.addEventListener('input', () => {
+                    document.getElementById('tempParticleVal').innerHTML = tempSlider.value + '%';
+                });
+            }
+            
+            function update() {
+                ctx.clearRect(0, 0, w, h);
+                
+                const temp = parseFloat(tempSlider?.value || 50) / 100;
+                
+                for (let p of particles) {
+                    if (temp > 0.01) {
+                        p.x += p.vx * temp;
+                        p.y += p.vy * temp;
+                    }
+                    
+                    if (p.x < 0 || p.x > w) p.vx *= -1;
+                    if (p.y < 0 || p.y > h) p.vy *= -1;
+                    
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+                    ctx.fillStyle = '#3b82f6';
+                    ctx.shadowBlur = 15;
+                    ctx.fill();
+                }
+                
+                requestAnimationFrame(update);
+            }
+            
+            update();
+        }
+
+        function initDiffusion() {
+            const canvas = document.getElementById('diffCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const w = 900, h = 650;
+            
+            diffParticles = [];
+            for (let i = 0; i < 40; i++) {
+                diffParticles.push({
+                    x: Math.random() * w * 0.3,
+                    y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: (Math.random() - 0.5) * 2,
+                    color: '#3b82f6'
+                });
+            }
+            for (let i = 0; i < 40; i++) {
+                diffParticles.push({
+                    x: w * 0.7 + Math.random() * w * 0.3,
+                    y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: (Math.random() - 0.5) * 2,
+                    color: '#ef4444'
+                });
+            }
+            
+            window.resetDiffusion = () => {
+                for (let i = 0; i < 40; i++) {
+                    diffParticles[i].x = Math.random() * w * 0.3;
+                    diffParticles[i].y = Math.random() * h;
+                }
+                for (let i = 40; i < 80; i++) {
+                    diffParticles[i].x = w * 0.7 + Math.random() * w * 0.3;
+                    diffParticles[i].y = Math.random() * h;
+                }
+            };
+            
+            const tempSlider = document.getElementById('tempDiff');
+            if (tempSlider) {
+                tempSlider.addEventListener('input', () => {
+                    document.getElementById('tempDiffVal').innerHTML = tempSlider.value + '%';
+                });
+            }
+            
+            function update() {
+                ctx.clearRect(0, 0, w, h);
+                
+                const temp = parseFloat(tempSlider?.value || 50) / 100;
+                
+                ctx.strokeStyle = '#4a5a7a';
+                ctx.setLineDash([15,15]);
+                ctx.beginPath();
+                ctx.moveTo(w/2, 0);
+                ctx.lineTo(w/2, h);
+                ctx.stroke();
+                
+                for (let p of diffParticles) {
+                    if (temp > 0.01) {
+                        p.x += p.vx * temp;
+                        p.y += p.vy * temp;
+                    }
+                    
+                    if (p.x < 0 || p.x > w) p.vx *= -1;
+                    if (p.y < 0 || p.y > h) p.vy *= -1;
+                    
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 8, 0, Math.PI*2);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 15;
+                    ctx.fill();
+                }
+                
+                requestAnimationFrame(update);
+            }
+            
+            update();
+        }
+
+        function initMolecules() {
+            const canvas = document.getElementById('molCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const w = 900, h = 650;
+            
+            const distSlider = document.getElementById('molDist');
+            if (distSlider) {
+                distSlider.addEventListener('input', () => {
+                    const val = parseInt(distSlider.value);
+                    if (val < 120) document.getElementById('molDistVal').innerHTML = '💥 очень близко';
+                    else if (val < 180) document.getElementById('molDistVal').innerHTML = '👊 близко';
+                    else if (val < 260) document.getElementById('molDistVal').innerHTML = '🤝 средне';
+                    else document.getElementById('molDistVal').innerHTML = '💫 далеко';
+                });
+            }
+            
+            function update() {
+                ctx.clearRect(0, 0, w, h);
+                
+                const dist = parseInt(distSlider?.value || 220);
+                const offset = dist / 1.2;
+                
+                ctx.font = 'bold 70px Inter';
+                ctx.fillStyle = dist < 160 ? '#ef4444' : '#3b82f6';
+                ctx.fillText('←', w/2 - offset - 100, h/2 - 40);
+                ctx.fillText('→', w/2 + offset + 30, h/2 - 40);
+                
+                ctx.shadowBlur = 30;
+                ctx.shadowColor = '#3b82f6';
+                
+                ctx.beginPath();
+                ctx.arc(w/2 - offset, h/2, 60, 0, Math.PI*2);
+                ctx.fillStyle = '#3b82f6';
+                ctx.fill();
+                
+                ctx.beginPath();
+                ctx.arc(w/2 + offset, h/2, 60, 0, Math.PI*2);
+                ctx.fillStyle = '#8b5cf6';
+                ctx.fill();
+                
+                requestAnimationFrame(update);
+            }
+            
+            update();
+        }
+
+        showClass(7);
+        showPage('main');
+    </script>
+</body>
+</html>
